@@ -1,0 +1,10 @@
+{
+  "id": "bases-board-view",
+  "name": "Bases Board View",
+  "version": "0.1.0",
+  "minAppVersion": "1.10.2",
+  "description": "Adds a kanban-style board view for Bases with drag-and-drop and inline card creation.",
+  "author": "Codex",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,36 @@
+﻿{
+  "name": "obsidian-board-bases-plugin",
+  "version": "0.1.0",
+  "description": "An Obsidian plugin that adds a kanban-style board view for Bases.",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "node esbuild.config.mjs production",
+    "dev": "node esbuild.config.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node scripts/run-tests.mjs",
+    "check": "node scripts/check.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "keywords": [
+    "obsidian",
+    "plugin",
+    "bases",
+    "board",
+    "kanban"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "builtin-modules": "^5.0.0",
+    "esbuild": "^0.25.0",
+    "obsidian": "^1.12.3",
+    "typescript": "^5.8.3"
+  }
+}
+
+
+

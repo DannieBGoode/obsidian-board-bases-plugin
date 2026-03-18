@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "outDir": ".test-build",
+    "rootDir": ".",
+    "inlineSourceMap": false,
+    "inlineSources": false,
+    "types": ["node"],
+    "lib": ["ES2020"]
+  },
+  "include": [
+    "src/plugin-settings.ts",
+    "src/board-appearance.ts",
+    "src/completion.ts",
+    "src/filter-prefill.ts",
+    "src/wikilink.ts",
+    "tests/**/*.ts"
+  ]
+}

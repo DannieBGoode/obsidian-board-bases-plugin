@@ -1,4 +1,4 @@
-﻿import fs from "node:fs/promises";
+import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { spawn } from "node:child_process";
@@ -22,6 +22,19 @@ async function run(command, args) {
 			reject(new Error(`Command failed: ${command} ${args.join(" ")}`));
 		});
 		child.on("error", reject);
+	});
+}
+
+async function supportsNodeFlag(flag) {
+	return await new Promise((resolve) => {
+		const child = spawn(process.execPath, [flag, "-e", ""], {
+			cwd: rootDir,
+			stdio: "ignore",
+			shell: false,
+		});
+
+		child.on("exit", (code) => resolve(code === 0));
+		child.on("error", () => resolve(false));
 	});
 }
 
@@ -50,5 +63,10 @@ const testFiles = await collectTestFiles(path.join(buildDir, "tests"));
 if (testFiles.length === 0) {
 	throw new Error("No compiled test files were found.");
 }
-await run(process.execPath, ["--test", "--test-concurrency=1", "--experimental-test-isolation=none", ...testFiles]);
+const testArgs = ["--test", "--test-concurrency=1"];
+if (await supportsNodeFlag("--experimental-test-isolation=none")) {
+	testArgs.push("--experimental-test-isolation=none");
+}
+await run(process.execPath, [...testArgs, ...testFiles]);
+
 

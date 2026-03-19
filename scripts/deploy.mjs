@@ -1,8 +1,10 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
+import { fileURLToPath } from "node:url";
 
-const rootDir = process.cwd();
+const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(scriptDir, "..");
 const distDir = path.join(rootDir, "dist");
 const manifestPath = path.join(rootDir, "manifest.json");
 const manifest = JSON.parse(await fs.readFile(manifestPath, "utf8"));
@@ -24,7 +26,7 @@ try {
   process.exit(1);
 }
 
-const resolvedInput = path.resolve(inputPath);
+const resolvedInput = path.resolve(rootDir, inputPath);
 const normalizedInput = path.normalize(resolvedInput);
 const pathParts = normalizedInput.split(path.sep).filter(Boolean);
 const isPluginDir =

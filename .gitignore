@@ -1,6 +1,10 @@
-﻿node_modules/
+node_modules/
 dist/
 .test-build/
 *.log
 .DS_Store
 Thumbs.db
+test-vault/.obsidian/app.json
+test-vault/.obsidian/plugins/
+test-vault/.obsidian/workspace*.json
+test-vault/.trash/

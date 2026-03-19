@@ -2,8 +2,10 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { spawn } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
-const rootDir = process.cwd();
+const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(scriptDir, "..");
 const buildDir = path.join(rootDir, ".test-build");
 
 async function run(command, args) {
@@ -57,7 +59,7 @@ await fs.rm(buildDir, { recursive: true, force: true });
 await run(process.execPath, [
 	path.join(rootDir, "node_modules", "typescript", "lib", "tsc.js"),
 	"-p",
-	"tsconfig.test.json",
+	path.join(rootDir, "tsconfig.test.json"),
 ]);
 const testFiles = await collectTestFiles(path.join(buildDir, "tests"));
 if (testFiles.length === 0) {
@@ -68,5 +70,3 @@ if (await supportsNodeFlag("--experimental-test-isolation=none")) {
 	testArgs.push("--experimental-test-isolation=none");
 }
 await run(process.execPath, [...testArgs, ...testFiles]);
-
-

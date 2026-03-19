@@ -1,4 +1,4 @@
-﻿# Bases Board View
+# Bases Board View
 
 An Obsidian plugin that adds a Notion-style board view to Bases.
 
@@ -22,6 +22,7 @@ An Obsidian plugin that adds a Notion-style board view to Bases.
 - `src/completion.ts`: pure completion-aging helpers.
 - `src/wikilink.ts`: pure wikilink parsing helpers.
 - `tests/`: unit tests for the pure modules.
+- `test-vault/`: reproducible Obsidian vault fixture for manual plugin testing.
 
 ## Scripts
 
@@ -31,8 +32,30 @@ An Obsidian plugin that adds a Notion-style board view to Bases.
 - `npm test`: run the unit test suite.
 - `npm run check`: run typecheck and the unit test suite.
 - `npm run deploy -- "C:\Path\To\Vault"`: copy the built plugin into a vault.
+- `node scripts/deploy.mjs test-vault`: copy the built plugin into the fixture vault.
 
 ## Local Testing In Obsidian
+
+### Fast Fixture Vault
+
+1. Run `npm run build`.
+2. Run `node scripts/deploy.mjs test-vault`.
+3. Open `test-vault/` as an Obsidian vault.
+4. Enable the core `Bases` plugin if Obsidian has not already done so.
+5. Confirm the community plugin `Bases Board View` is enabled.
+6. Create a Base filtered to `file.path.contains("ToDos Database/")`.
+7. Switch the Base layout to `Board`.
+8. Pick `Status` for `Columns by`.
+9. Set the board quick filter property to `Project`.
+
+The fixture vault includes:
+
+- project and people notes used by internal-link chips
+- a missing internal-link example for disabled-chip styling
+- cards across `ToDo`, `Waiting`, `In Progress`, and `Done`
+- notes stored under `ToDos Database/` for folder-scoped card creation checks
+
+### Manual Vault Deployment
 
 1. Run `npm run build`.
 2. Copy the contents of `dist/` into your vault's `.obsidian/plugins/bases-board-view/` folder.
@@ -48,14 +71,12 @@ An Obsidian plugin that adds a Notion-style board view to Bases.
 
 ## Publishing Notes
 
-This repository is ready for GitHub publication, but it is not published automatically from this environment. Before releasing it publicly, you should:
+This repository is published on GitHub, but release artifacts are not published automatically from this environment. Before releasing it publicly beyond source control, you should:
 
-1. Create the GitHub repository.
-2. Add the final author, repository, and homepage metadata you want.
-3. Push the source tree and enable the included CI workflow.
-4. Decide whether release artifacts should stay in `dist/` only or be copied to the repository root for tagged releases.
+1. Add the final author, repository, and homepage metadata you want.
+2. Decide whether release artifacts should stay in `dist/` only or be copied to the repository root for tagged releases.
+3. Add any release automation you want for version bumps and packaged plugin uploads.
 
 ## License
 
 MIT. See [LICENSE](LICENSE).
-

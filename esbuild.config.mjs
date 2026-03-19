@@ -3,13 +3,14 @@ import { builtinModules } from "node:module";
 import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
+import { fileURLToPath } from "node:url";
 
 const banner =
   "/* eslint-disable */" +
   "if(typeof globalThis.window==='undefined'){globalThis.window=globalThis;}" +
   "if(typeof globalThis.document==='undefined'){globalThis.document={};}";
 
-const rootDir = process.cwd();
+const rootDir = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.join(rootDir, "dist");
 const staticFiles = ["manifest.json", "styles.css", "versions.json"];
 const production = process.argv.includes("production");
@@ -42,7 +43,7 @@ const context = await esbuild.context({
     js: banner,
   },
   bundle: true,
-  entryPoints: ["src/main.ts"],
+  entryPoints: [path.join(rootDir, "src", "main.ts")],
   external: [
     "obsidian",
     "electron",
@@ -61,7 +62,7 @@ const context = await esbuild.context({
   ],
   format: "cjs",
   logLevel: "info",
-  outfile: path.join("dist", "main.js"),
+  outfile: path.join(distDir, "main.js"),
   platform: "browser",
   plugins: [copyStaticFilesPlugin],
   sourcemap: production ? false : "inline",

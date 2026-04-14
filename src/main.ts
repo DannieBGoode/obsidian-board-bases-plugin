@@ -17,6 +17,7 @@ export default class BasesBoardViewPlugin extends Plugin {
 
 	async onload(): Promise<void> {
 		this.settings = normalizeSettings(await this.loadData());
+		this.applyGlobalCssProperties();
 
 		this.settingTab = new BasesBoardViewSettingTab(this.app, this);
 		this.addSettingTab(this.settingTab);
@@ -64,8 +65,16 @@ export default class BasesBoardViewPlugin extends Plugin {
 	async saveSettings(): Promise<void> {
 		this.settings = normalizeSettings(this.settings);
 		await this.saveData(this.settings);
+		this.applyGlobalCssProperties();
 		for (const view of this.views) {
 			view.refreshFromPluginSettings();
 		}
+	}
+
+	private applyGlobalCssProperties(): void {
+		document.body.style.setProperty(
+			"--bases-board-view-column-width",
+			`${this.settings.columnWidthPx}px`,
+		);
 	}
 }

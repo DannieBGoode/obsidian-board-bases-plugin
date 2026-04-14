@@ -11,6 +11,7 @@ export interface BasesBoardViewSettings {
 	columnIconOverrides: Record<string, string>;
 	linkChipProperties: string[];
 	cardDisplayDensity: CardDisplayDensity;
+	columnWidthPx: number;
 }
 
 export const DEFAULT_SETTINGS: BasesBoardViewSettings = {
@@ -23,6 +24,7 @@ export const DEFAULT_SETTINGS: BasesBoardViewSettings = {
 	columnIconOverrides: {},
 	linkChipProperties: [],
 	cardDisplayDensity: "default",
+	columnWidthPx: 330,
 };
 
 const CARD_DISPLAY_DENSITIES = new Set<CardDisplayDensity>([
@@ -108,6 +110,10 @@ export function normalizeSettings(
 			? candidate.linkChipProperties.filter((entry): entry is string => typeof entry === "string")
 			: DEFAULT_SETTINGS.linkChipProperties,
 		cardDisplayDensity: sanitizeCardDisplayDensity(candidate.cardDisplayDensity),
+		columnWidthPx:
+			typeof candidate.columnWidthPx === "number" && Number.isFinite(candidate.columnWidthPx)
+				? Math.max(180, Math.min(600, Math.round(candidate.columnWidthPx)))
+				: DEFAULT_SETTINGS.columnWidthPx,
 	};
 }
 

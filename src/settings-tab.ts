@@ -39,6 +39,20 @@ export class BasesBoardViewSettingTab extends PluginSettingTab {
 				});
 			});
 
+		const columnWidthSetting = new Setting(containerEl)
+			.setName("Column width")
+			.setDesc("Adjust the width of board columns in pixels (180–600).")
+			.addSlider((component) => {
+				component.setLimits(180, 600, 10);
+				component.setValue(this.plugin.settings.columnWidthPx);
+				component.setDynamicTooltip();
+				component.onChange(async (value) => {
+					this.plugin.settings.columnWidthPx = value;
+					await this.plugin.saveSettings();
+				});
+			});
+		columnWidthSetting.settingEl.dataset.testid = "column-width";
+
 		new Setting(containerEl)
 			.setName("Keep column width in dense modes")
 			.setDesc(
